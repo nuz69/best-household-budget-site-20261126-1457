@@ -6,10 +6,15 @@ export const CATEGORY_COLORS = {
   "Tagihan Rumah": "#d97706",
   "Pendidikan": "#2563eb",
   "Kesehatan": "#0891b2",
+  "Cicilan & Utang": "#0f766e",
+  "Pajak & Asuransi": "#a16207",
+  "Perawatan Rumah": "#4d7c0f",
   "Makan & Jajan": "#b45309",
   "Hiburan": "#7c3aed",
   "Belanja Pakaian": "#db2777",
-  "Langganan": "#65a30d"
+  "Langganan": "#65a30d",
+  "Arisan & Sosial": "#be185d",
+  "Olahraga": "#0284c7"
 };
 
 export function fitCanvas(canvas) {

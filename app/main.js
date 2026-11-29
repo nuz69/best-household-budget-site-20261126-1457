@@ -8,6 +8,10 @@ import {
   renderTabungan, 
   renderLaporan 
 } from "./views.js";
+import { 
+  renderKalkulator, 
+  renderTagihan 
+} from "./views2.js";
 
 let state = loadState();
 
@@ -63,6 +67,15 @@ const handlers = {
     state.goals = (state.goals || []).filter(g => g.id !== id);
     saveState(state);
     render();
+  },
+  onToggleBill(id) {
+    if (!state.bills) state.bills = [];
+    const b = state.bills.find(item => item.id === id);
+    if (b) {
+      b.paid = !b.paid;
+      saveState(state);
+      render();
+    }
   }
 };
 
@@ -94,6 +107,12 @@ function render() {
       break;
     case "#/laporan":
       renderLaporan(viewRoot, state, handlers);
+      break;
+    case "#/kalkulator":
+      renderKalkulator(viewRoot, state, handlers);
+      break;
+    case "#/tagihan":
+      renderTagihan(viewRoot, state, handlers);
       break;
     default:
       window.location.hash = "#/dashboard";

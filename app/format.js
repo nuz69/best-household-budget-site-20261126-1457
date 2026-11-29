@@ -50,3 +50,28 @@ export function formatPersen(x) {
 export function clamp(n, min, max) {
   return Math.max(min, Math.min(max, n));
 }
+
+export function downloadCsv(filename, headerRow, rows) {
+  function escapeCsvField(val) {
+    if (val === null || val === undefined) return "";
+    const str = String(val);
+    if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  }
+  const headerLine = headerRow.map(escapeCsvField).join(",");
+  const rowLines = (rows || []).map(r => r.map(escapeCsvField).join(","));
+  const csvContent = "\ufeff" + [headerLine, ...rowLines].join("\r\n") + "\r\n";
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+

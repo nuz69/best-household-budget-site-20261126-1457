@@ -8,16 +8,16 @@
     }
   },
   {
-    "file": "2-transaksi.jpg",
-    "path": "#/transaksi",
+    "file": "2-kalkulator.jpg",
+    "path": "#/kalkulator",
     "viewport": {
       "width": 1280,
       "height": 800
     }
   },
   {
-    "file": "3-laporan.jpg",
-    "path": "#/laporan",
+    "file": "3-tagihan.jpg",
+    "path": "#/tagihan",
     "viewport": {
       "width": 1280,
       "height": 800
